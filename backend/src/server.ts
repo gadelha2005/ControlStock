@@ -1,11 +1,7 @@
-import express from 'express';
-import 'dotenv/config';
+import app from "./app";
 
-const app = express();
-app.use(express.json());
-
-const PORT = Number(process.env.PORT);
+const PORT = Number(process.env.PORT) || 3000;
 
 app.listen(PORT , () => {
-    console.log(`Servidor rodando na porta ${PORT}`);
+    console.log(`Servidor na porta ${PORT}`);
 })
