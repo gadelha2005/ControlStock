@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Category {
+  id Int @id @default(autoincrement())
+  name String
+  products Product[]
+}
+
+model Product {
+  id Int @id @default(autoincrement())
+  sku String @unique
+  name String
+  costPrice Float
+  sellPrice Float
+  quantity Int @default(0)
+  minStock Int @default(0)
+
+  categoryId Int
+  category Category @relation(fields: [categoryId], references: [id])
+
+  movements StockMovement[]
+}
+
+enum Role {
+  ADMIN
+  OPERATOR
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  email String @unique
+  password String
+  role Role
+
+  movements StockMovement[]
+}
+
+enum MovementType {
+  IN
+  OUT
+}
+
+model StockMovement {
+  id Int @id @default(autoincrement())
+  reason String
+  quantity Int
+  createdAt DateTime @default(now())
+
+  type MovementType
+
+  productId Int
+  product Product @relation(fields: [productId] , references: [id])
+
+  userId Int
+  user User @relation(fields: [userId] , references: [id])
+
+
+}
