@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
-    "target": "ES2020",       // versão do JS gerado
-    "module": "commonjs",     // sistema de módulos que o Node usa
-    "outDir": "dist",         // onde vai o JS compilado
-    "rootDir": "src",         // onde está o TS fonte
-    "strict": true,           // tipagem rígida (recomendado para aprender)
+    "target": "ES2020",
+    "module": "commonjs",
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true
-  }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
 }
