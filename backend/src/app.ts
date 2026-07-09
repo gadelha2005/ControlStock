@@ -4,6 +4,9 @@ import authRoutes from './routes/auth.route';
 import { AppError } from './errors/app-error';
 import cors from 'cors';
 import { ZodError } from 'zod';
+import { authMiddleware } from './middlewares/auth.middleware';
+import { JsonWebTokenError , TokenExpiredError  } from 'jsonwebtoken';
+import { requireRole } from './middlewares/require-role.middleware';
 
 const app = express();
 
@@ -14,6 +17,10 @@ app.get('/health', (req , res) => {
     res.json({status: 'ok'});
 })
 
+app.get('/me', authMiddleware, (req, res) => {
+  res.json({ user: req.user });
+});
+
 app.use('/auth' , authRoutes);
 
 app.use((err: Error , req: Request , res: Response , next: NextFunction) => {
@@ -23,6 +30,10 @@ app.use((err: Error , req: Request , res: Response , next: NextFunction) => {
             message: 'Dados inválidos',
             issues: err.issues 
         });
+    }
+
+    if(err instanceof JsonWebTokenError || err instanceof TokenExpiredError){
+        return res.status(401).json({message: 'Token inválido ou expirado'});
     }
 
     if(err instanceof AppError){
