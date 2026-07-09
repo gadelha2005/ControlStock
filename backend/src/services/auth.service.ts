@@ -3,10 +3,9 @@ import jwt from "jsonwebtoken";
 import { prisma } from "../lib/prisma";
 import { AppError } from "../errors/app-error";
 
-
-
 export async function register(name: string, email: string, password: string) {
   const existingUser = await prisma.user.findUnique({ where: { email } });
+  
   if (existingUser) {
     throw new AppError('E-mail já cadastrado', 409);
   }
@@ -31,7 +30,7 @@ export async function login(email: string , password: string){
     const comparePassword = await bcrypt.compare(password , existingUser.password);
 
     if(!comparePassword){
-        throw new AppError("Credenciais inválidas!" , 401);
+        throw new AppError('Credenciais inválidas!' , 401);
     }
 
     const token = jwt.sign({userId: existingUser.id , role: existingUser.role} , 
