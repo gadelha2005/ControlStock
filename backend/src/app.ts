@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express , {Request, Response, NextFunction} from 'express';
 import authRoutes from './routes/auth.route';
+import categoryRoutes from './routes/category.route';
 import { AppError } from './errors/app-error';
 import cors from 'cors';
 import { ZodError } from 'zod';
@@ -22,11 +23,12 @@ app.get('/me', authMiddleware, (req, res) => {
 });
 
 app.use('/auth' , authRoutes);
+app.use('/categories' , categoryRoutes);
 
 app.use((err: Error , req: Request , res: Response , next: NextFunction) => {
 
     if(err instanceof ZodError){
-        return res.status(401).json({
+        return res.status(400).json({
             message: 'Dados inválidos',
             issues: err.issues 
         });
